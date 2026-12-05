@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+   
+    <title>TheSix</title>
+</head>
+
+<body>
+
+    
+    <div class="nav-container">
+        <p class="logo" onclick="showMainView()" style="cursor: pointer;">The<span>Six</span></p>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#home" onclick="showMainView()">Home</a>
+            <a href="#team" onclick="showMainView()">Team</a>
+            <a href="#skills" onclick="showMainView()">Skills</a>
+            <a href="#" onclick="showMainView()">More</a>
+            <a href="#contact" onclick="showMainView()" class="nav-contact">Contact</a>
+        </nav>
+    </div>
+
+    
+    <div id="main-view">
+
+        
+        <section class="hero-section-container" id="home">
+            <div class="hero-content">
+                <p class="tagline">Six Creative Minds</p>
+                <h1 class="firstText">Six People</h1>
+                <h2 class="secondText">One Build</h2>
+
+                <p class="moreDescription">
+                    Reynhard, Brandon, Francis, Brenda, Clinton and Cyrus
+                </p>
+
+                <p class="moreDescription">
+                    Together, we turn ideas into great achievements.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="document.getElementById('team').scrollIntoView()">
+                        Meet the team 
+                    </button>
+
+                    <button class="secondary-btn" onclick="document.getElementById('contact').scrollIntoView()">
+                        Hire us
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="team-section" id="team">
+            <h2 class="section-title">
+                Meet The <span>Team</span>
+            </h2>
+
+
+            <div class="team-container">
+                <div class="team-card" onclick="openMember('reynhard')">
+                    <div class="team-icon">R</div>
+                    <h3>Reynhard</h3>
+                    <p>Backend Dev (Django Framework)</p>
+                    <p>Network Engineer</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+
+                <div class="team-card" onclick="openMember('brandon')">
+                    <div class="team-icon">B</div>
+                    <h3>Brandon</h3>
+                    <p>Software Engineer</p>
+                    <p>Frontend Dev</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+
+                <div class="team-card" onclick="openMember('brenda')">
+                    <div class="team-icon">B</div>
+                    <h3>Brenda</h3>
+                    <p>UI Designer</p>
+                    <p>Frontend Dev</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+
+                <div class="team-card" onclick="openMember('clinton')">
+                    <div class="team-icon">C</div>
+                    <h3>Clinton</h3>
+                    <p>Cyber Security</p>
+                    <p>Frontend Dev</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+
+                <div class="team-card" onclick="openMember('francis')">
+                    <div class="team-icon">F</div>
+                    <h3>Francis</h3>
+                    <p>Cyber Security</p>
+                    <p>UI Designer</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+
+                <div class="team-card" onclick="openMember('cyrus')">
+                    <div class="team-icon">C</div>
+                    <h3>Cyrus</h3>
+                    <p>UI Designer</p>
+                    <p>Team Leader</p>
+                    <span class="card-link">View Profile →</span>
+                </div>
+            </div>
+
+            <div class="contact-individual-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TEAM</th>
+                            <th>CONTACT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Reynhard</td><td>0721531304</td></tr>
+                        <tr><td>Brandon</td><td>0721531304</td></tr>
+                        <tr><td>Clinton</td><td>0721521304</td></tr>
+                        <tr><td>Francis</td><td>0765456785</td></tr>
+                        <tr><td>Cyrus</td><td>0765456785</td></tr>
+                        <tr><td>Brenda</td><td>0765456785</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+        <section class="skills-section" id="skills">
+            <h2 class="section-title">
+                Our <span>Skills</span>
+            </h2>
+
+            <p class="section-description">
+                What makes our team different.
+            </p>
+
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3>Creativity</h3>
+                    <p>We develop fresh ideas and creative solutions to challenges.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Teamwork</h3>
+                    <p>We combine our strengths to achieve better results together.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Innovation</h3>
+                    <p>We explore new possibilities and turn ideas into reality.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="contact-section" id="contact">
+            <h2 class="section-title">
+                Let's Build <span>Together.</span>
+            </h2>
+
+            <p>
+                Have a project or an idea? We would love to hear from you.
+            </p>
+
+            <a href="mailto:thesix@example.com">
+                <button class="primary-btn">Contact TheSix</button>
+            </a>
+        </section>
+
+    </div>
+
+ 
+    <section class="member-detail-section" id="member-view" style="display: none;">
+        <div class="member-detail-container">
+            <button class="secondary-btn back-btn" onclick="showMainView()">← Back to Team</button>
+
+            <div class="member-header">
+                <div class="member-large-icon" id="detail-initial">R</div>
+                <div>
+                    <p class="tagline" id="detail-role">Role</p>
+                    <h1 class="member-name" id="detail-name">Name</h1>
+                </div>
+            </div>
+
+            <div class="member-info-grid">
+                <div class="member-card-box">
+                    <h3>About Me</h3>
+                    <p id="detail-about"></p>
+                    
+                    <h3 style="margin-top: 25px;">Background & Origin</h3>
+                    <p id="detail-background"></p>
+                </div>
+
+                <div class="member-card-box">
+                    <h3>Specialties & Stack</h3>
+                    <ul class="member-skills-list" id="detail-skills"></ul>
+
+                    <h3 style="margin-top: 25px;">Direct Contact</h3>
+                    <p><strong>Phone:</strong> <span id="detail-phone"></span></p>
+                    <p><strong>Email:</strong> <span id="detail-email"></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <p>2026 The<span>Six</span> All Rights Reserved</p>
+        <p>Six People One Build</p>
+    </footer>
+
+    <script>
+        
+        var menuBtn = document.getElementById("menuBtn");
+        var navigation = document.getElementById("navigation");
+
+        menuBtn.addEventListener("click", function() {
+            navigation.classList.toggle("active");
+            var isOpen = navigation.classList.contains("active");
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.innerHTML = isOpen ? "✕" : "☰";
+        });
+
+
+         var navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(function(link) {
+            link.addEventListener("click", function() {
+                navigation.classList.remove("active");
+                menuBtn.innerHTML = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        
+        const membersData = {
+            reynhard: {
+                initial: "R",
+                name: "Reynhard",
+                role: "Backend Dev (Django Framework) & Network Engineer",
+                about: "I specialize in building reliable backend systems, APIs, and scalable server infrastructures using Django and Python.",
+                background: "Raised with a strong curiosity for how systems communicate, I bridge software development with solid networking principles.",
+                skills: ["Python & Django", "RESTful APIs", "Network Configuration & Routing", "Database Management"],
+                phone: "0721531304",
+                email: "reynhard@thesix.com"
+            },
+            brandon: {
+                initial: "B",
+                name: "Brandon",
+                role: "Software Engineer & Frontend Dev",
+                about: "I focus on engineering clean, responsive, and interactive web applications that deliver seamless user experiences.",
+                background: "Driven by problem-solving and modern software architecture, I enjoy turning complex logic into intuitive interfaces.",
+                skills: ["JavaScript (ES6+)", "HTML5 & CSS3", "Software Architecture", "Responsive Web Design"],
+                phone: "0721531304",
+                email: "brandon@thesix.com"
+            },
+            brenda: {
+                initial: "B",
+                name: "Brenda",
+                role: "UI Designer & Frontend Dev",
+                about: "I craft visually appealing, user-centered interfaces and bring them to life with clean frontend code.",
+                background: "With an eye for aesthetics, color balance, and usability, I ensure every product feels natural to navigate.",
+                skills: ["UI/UX Design", "Wireframing & Prototyping", "CSS Grid & Flexbox", "Frontend Development"],
+                phone: "0765456785",
+                email: "brenda@thesix.com"
+            },
+            clinton: {
+                initial: "C",
+                name: "Clinton",
+                role: "Cyber Security & Frontend Dev",
+                about: "I build modern frontend experiences while ensuring applications are protected against common web vulnerabilities.",
+                background: "Passionate about digital safety and clean code, I combine defensive security practices with responsive design.",
+                skills: ["Web Application Security", "Vulnerability Assessment", "Frontend Development", "Secure Authentication"],
+                phone: "0721521304",
+                email: "clinton@thesix.com"
+            },
+            francis: {
+                initial: "F",
+                name: "Francis",
+                role: "Cyber Security & UI Designer",
+                about: "I merge thoughtful UI design with cybersecurity awareness to create trustworthy and intuitive digital products.",
+                background: "Focused on protecting user data without sacrificing design clarity or user experience.",
+                skills: ["Cyber Security Fundamentals", "UI Prototyping", "Threat Analysis", "Visual Design"],
+                phone: "0765456785",
+                email: "francis@thesix.com"
+            },
+            cyrus: {
+                initial: "C",
+                name: "Cyrus",
+                role: "UI Designer & Team Leader",
+                about: "As Team Leader and UI Designer, I coordinate our workflow, align our creative vision, and design cohesive user interfaces.",
+                background: "Committed to teamwork and leadership, I make sure every member's strengths come together on every build.",
+                skills: ["Team Leadership & Agile", "UI/UX Strategy", "Product Design", "Project Coordination"],
+                phone: "0765456785",
+                email: "cyrus@thesix.com"
+            }
+        };
+
+        
+        function openMember(memberKey) {
+            const member = membersData[memberKey];
+            if (!member) return;
+
+            document.getElementById("detail-initial").textContent = member.initial;
+            document.getElementById("detail-name").textContent = member.name;
+            document.getElementById("detail-role").textContent = member.role;
+            document.getElementById("detail-about").textContent = member.about;
+            document.getElementById("detail-background").textContent = member.background;
+            document.getElementById("detail-phone").textContent = member.phone;
+            document.getElementById("detail-email").textContent = member.email;
+
+            const skillsList = document.getElementById("detail-skills");
+            skillsList.innerHTML = "";
+            member.skills.forEach(function(skill) {
+                const li = document.createElement("li");
+                li.textContent = skill;
+                skillsList.appendChild(li);
+            });
+
+            document.getElementById("main-view").style.display = "none";
+            document.getElementById("member-view").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        
+        function showMainView() {
+            document.getElementById("member-view").style.display = "none";
+            document.getElementById("main-view").style.display = "block";
+        }
+   
+    </script>
+
+</body>
+</html>
